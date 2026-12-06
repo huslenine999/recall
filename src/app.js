@@ -399,9 +399,10 @@
     // the case being solved: its picture only. The answer appears only when you ask for it.
     // the case picture: the case you are about to solve (Show), the one you just solved (Last case), or none (Hide)
     const cm = settings.caseMode, picCase = cm === 'show' ? c : cm === 'after' ? pc : null;
-    const picSeg = shown ? '' : `<div class="seg cmseg" role="group" aria-label="Case picture">${[['show', 'Show'], ['after', 'Last case'], ['hide', 'Hide']].map(([v, l]) => `<button type="button" data-cm="${v}" aria-pressed="${cm === v}">${l}</button>`).join('')}</div>`;
-    const caseCard = shown ? '' : picCase && matFor(p, picCase) ? `<section class="panel casecard" aria-label="${cm === 'after' ? 'Last case' : 'Case'}">${cm === 'after' ? `<p class="note cap">Last case: <b>${esc(picCase.id)}</b></p>` : ''}${matFor(p, picCase)}</section>`
-      : cm === 'after' ? `<section class="panel casecard wait"><p class="note">Each case's picture shows here after you solve it.</p></section>` : '';
+    // the rail starts level with the mode select (the Show / Last case / Hide switch), then the picture on the same well as the mat
+        const picSeg = shown ? '' : `<div class="rail-bar"><div class="seg cmseg" role="group" aria-label="Case picture">${[['show', 'Show'], ['after', 'Last case'], ['hide', 'Hide']].map(([v, l]) => `<button type="button" data-cm="${v}" aria-pressed="${cm === v}">${l}</button>`).join('')}</div></div>`;
+    const caseCard = shown ? '' : picCase && matFor(p, picCase) ? `<section class="casecard" aria-label="${cm === 'after' ? 'Last case' : 'Case'}">${cm === 'after' ? `<p class="note cap">Last case <b>${esc(picCase.id)}</b></p>` : ''}${matFor(p, picCase)}</section>`
+      : cm === 'after' ? `<section class="casecard wait"><p class="note">The picture of each case shows here after you solve it.</p></section>` : '';
     const pk = !shown && ui.peek && byId[p][ui.peek]; // a case from this session whose alg you asked to see
     const peek = pk ? revealPanel(p, pk, pk === pc ? 'Last case' : 'Earlier case') : '';
     const rail = shown ? revealPanel(p, c, 'Case answer') : peek + picSeg + caseCard;
@@ -595,7 +596,7 @@
   const chip = (key, val, on, label, n, group) => `<button class="fchip" data-f="${key}::${esc(val)}" aria-pressed="${on}">${group ? sticker(group) : ''}${esc(label)}${n != null ? ` <span class="n">${n}</span>` : ''}</button>`;
   function tileHtml(p, c) {
     const s = stat(p, c.id), t = s.times, on = selected(p, c) && c.ok;
-    const stats = t.length ? `<span><b>${fmt(mean(t))}</b>mean</span><span><b>${fmt(Math.min(...t))}</b>best</span>${s.fails ? `<span><b>${s.fails}</b>forgot</span>` : ''}` : `<span>No times yet</span>${s.fails ? `<span><b>${s.fails}</b>forgot</span>` : ''}`;
+    const stats = t.length ? `<span><b>${fmt(mean(t))}</b>mean</span><span><b>${fmt(Math.min(...t))}</b>best</span>${s.fails ? `<span><b>${s.fails}</b>forgot</span>` : ''}` : s.fails ? `<span><b>${s.fails}</b>forgot</span>` : ''; // an untimed case shows nothing here: the legend above already counts the new ones
     return `<article class="tile ${on ? 'is-on' : ''} ${c.ok ? '' : 'is-bad'}" style="--set:${setColor(c.group)}">
       <input type="checkbox" class="pick" data-sel="${esc(c.id)}" ${on ? 'checked' : ''} ${c.ok ? '' : 'disabled'} aria-label="Train ${esc(c.id)}">
       <div class="tile-h">
