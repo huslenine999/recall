@@ -283,9 +283,10 @@
   const C2 = root.Cube2 || require('./cube2.js');
   const C3 = root.Cube3 || require('./cube3.js');
   // One colour scheme for every puzzle with cube-like colours (2x2, 3x3, Skewb, Pyraminx): change a colour here and all of them follow.
-  // White is the layer you solve first (bottom), yellow is opposite it (top); green front, blue back, red right, orange left.
+  // White is the layer you solve first (bottom), yellow is opposite it (top); blue front, green back, red right, orange left.
+  // That is a real cube held yellow up and blue in front (the view SpeedCubeDB and most alg sites use). Green front with red right would be a mirror image.
   const CUBE_SCHEME = { white: '#F4F5F7', yellow: '#FDE910', red: '#DD1E2A', orange: '#FF7A1A', blue: '#0E7AE5', green: '#1EC93B' };
-  const SKEWB_COLORS = ['red', 'orange', 'white', 'yellow', 'green', 'blue'].map(k => CUBE_SCHEME[k]); // R L D U F B colour numbers of the Skewb
+  const SKEWB_COLORS = ['red', 'orange', 'white', 'yellow', 'blue', 'green'].map(k => CUBE_SCHEME[k]); // R L D U F B colour numbers of the Skewb
   const PYRA_COLORS = ['green', 'red', 'blue', 'yellow'].map(k => CUBE_SCHEME[k]);
   const vsub = (a, b) => a.map((x, i) => x - b[i]);
   const vdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -346,7 +347,7 @@
 
 
   // 2x2: the top layer seen from above with its side stickers around it, and the bottom layer seen from below (front at the top, like turning the cube over)
-  const CUBE2_COLORS = ['red', 'orange', 'yellow', 'white', 'green', 'blue'].map(k => CUBE_SCHEME[k]); // R L U D F B
+  const CUBE2_COLORS = ['red', 'orange', 'yellow', 'white', 'blue', 'green'].map(k => CUBE_SCHEME[k]); // R L U D F B
   function cube2Diagram(state, opts) {
     opts = opts || {};
     const GAP = 0.05, T = 0.3, pal = opts.colors || CUBE2_COLORS;

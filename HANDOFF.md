@@ -364,3 +364,6 @@ sledge, hedgeslammer and their left-hand versions), `TRIGS_SK` (Skewb: sledgeham
 - `settings.themeId` ('auto' = Recall Dark / Recall Light by device), `settings.favThemes`. Old `settings.palette` names map to the closest new theme (`OLD_PAL`). A script at the top of the page paints the cached theme (`at.theme.v2`) before anything shows. `src/palettes.js` is gone.
 - Picker (Settings > Appearance): search, All / Dark / Light / Special / Favorites, cards in each theme's own colours with 4 swatches (page, card, accent, text), preview on hover with a mouse, star for favorites.
 - Also: the last puzzle is saved (`at.puzzle.v1`) and sets opened from a link too, so leaving Settings after a reload goes back to where you were.
+
+## 2026-12-08: cube colours were a mirror image
+- 2x2, 3x3 and Skewb drew yellow top, green front, red right, which no real cube shows (yellow up and green in front puts orange on the right). Now yellow top, blue front, red right, orange left, green back, white bottom: a real cube, and the orientation SpeedCubeDB (VisualCube) pictures use. Change: F and B swapped in `CUBE2_COLORS` and `SKEWB_COLORS` (`src/diagram.js`). Colours only; algs, cases and checks are unchanged. Pyraminx untouched.
